@@ -110,10 +110,11 @@ git push -u origin main
 ```
 
 ### Step 4 — Import to Vercel
+
 1. https://vercel.com/new → pick your repo
 2. **Framework Preset**: leave as **Other** (Vercel will read `vercel.json`)
-3. **Root Directory**: leave blank (the project root has `vercel.json`)
-4. **Build Command**: leave blank — `vercel.json` already sets `cd frontend && yarn install && yarn build`
+3. ⚠️ **Root Directory**: must be **BLANK / empty** (the default). Do NOT set it to `frontend` or `app` — the build will fail with `cd: frontend: No such file or directory` if you do.
+4. **Build Command**: leave blank — `vercel.json` already handles it
 5. **Output Directory**: leave blank — `vercel.json` sets `frontend/build`
 6. **Environment Variables** (click "Add"):
    - `MONGO_URL` = your Atlas URI
@@ -125,6 +126,13 @@ git push -u origin main
 7. Click **Deploy**.
 
 After ~2 minutes you'll have a live URL like `https://your-app.vercel.app`.
+
+### Already deployed with a wrong Root Directory?
+
+1. Vercel → your project → **Settings** → **General** → **Root Directory**
+2. **Clear the field** (leave it completely empty)
+3. Click **Save**
+4. **Deployments** tab → click the 3-dots on the latest → **Redeploy** → uncheck "Use existing Build Cache" → **Redeploy**
 
 ### Step 5 — Verify
 - `https://your-app.vercel.app/` → landing page
@@ -138,6 +146,7 @@ After ~2 minutes you'll have a live URL like `https://your-app.vercel.app`.
 | Error | Fix |
 |---|---|
 | *"No Next.js version detected"* | You're not on this commit. Pull latest `vercel.json` — it sets `framework: null`. |
+| *"cd: frontend: No such file or directory"* | Your Vercel **Root Directory** is not blank. Go to Settings → General → Root Directory → clear the field → Save → Redeploy. |
 | *FUNCTION_INVOCATION_TIMEOUT* | Groq generation taking >60s. Lower `n_days` or upgrade to Vercel Pro (300s). |
 | *MONGO_URL not configured* | Add the env var in Vercel **Project → Settings → Environment Variables**, then redeploy. |
 | API returns 503 with "GROQ_API_KEY not configured" | Add `GROQ_API_KEY` and redeploy. |
