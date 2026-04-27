@@ -4,7 +4,7 @@
   "private": true,
   "description": "AI Travel Planner — React frontend + FastAPI serverless backend (deployed on Vercel).",
   "scripts": {
-    "build": "cd frontend && yarn install --network-timeout 600000 && yarn build",
-    "vercel-build": "cd frontend && yarn install --network-timeout 600000 && yarn build"
+    "build": "cd frontend && CI=false yarn install --network-timeout 600000 --ignore-optional && CI=false yarn build",
+    "vercel-build": "cd frontend && CI=false yarn install --network-timeout 600000 --ignore-optional && CI=false yarn build"
   }
 }
